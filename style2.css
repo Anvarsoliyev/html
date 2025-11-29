@@ -1,0 +1,126 @@
+/* Umumiy */
+:root{
+  --bg: #0b1320;
+  --card: #0f1724;
+  --muted: #94a3b8;
+  --accent: #7c3aed;
+  --accent-2: #06b6d4;
+  --glass: rgba(255,255,255,0.03);
+  --radius: 12px;
+  --max-width: 1100px;
+  --text: #e6eef8;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial; background: linear-gradient(180deg,#06121a 0%, #071025 100%);color:var(--text);-webkit-font-smoothing:antialiased;}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Site layout */
+.site{
+  width:100%;
+  max-width:var(--max-width);
+  margin:28px auto;
+  padding:22px;
+  border-radius:18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 18px 50px rgba(2,6,23,0.6);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Header */
+.site-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:56px;height:56px;border-radius:12px;
+  background: linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:18px;
+  box-shadow: 0 10px 30px rgba(124,58,237,0.12);
+}
+.name{margin:0;font-size:20px}
+.tagline{margin:0;color:var(--muted);font-size:13px}
+
+.main-nav a{
+  margin-left:12px;color:var(--muted);font-size:14px;padding:8px 10px;border-radius:8px;display:inline-block;
+}
+.main-nav a:hover{color:var(--text);background:var(--glass)}
+
+/* Hero */
+.hero{
+  display:flex;
+  gap:20px;
+  align-items:stretch;
+}
+.hero-left{flex:1}
+.hero-right{
+  width:240px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);
+}
+.profile-photo{
+  width:200px;height:200px;border-radius:14px;object-fit:cover;border:4px solid rgba(255,255,255,0.03);
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+}
+.photo-caption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+
+/* Buttons */
+.btn{
+  display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:white;font-weight:600;margin-right:10px;box-shadow: 0 10px 30px rgba(124,58,237,0.14);
+}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--text)}
+
+/* Card sections */
+.card{
+  margin-top:18px;
+  background: transparent;
+  padding:18px;border-radius:12px;
+  border:1px solid rgba(255,255,255,0.02);
+}
+.section h3{margin-top:0}
+.small{font-size:13px}
+.muted{color:var(--muted)}
+
+/* Education, achievements */
+.education-list{padding-left:18px}
+.achievements{padding-left:18px}
+
+/* Skills grid */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.skill{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+
+/* Hobbies */
+.hobbies{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.hobby{flex:1;min-width:180px;background:var(--glass);padding:12px;border-radius:10px}
+
+/* Projects */
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.project{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+
+/* Contact */
+.contact-list{list-style:none;padding:0;margin:8px 0}
+.contact-list li{margin-bottom:6px}
+
+/* Footer */
+.site-footer{text-align:center;color:var(--muted);margin-top:18px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.01)}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero{flex-direction:column}
+  .hero-right{width:100%;flex-direction:row;justify-content:center;padding:12px}
+  .profile-photo{width:140px;height:140px}
+  .main-nav{display:none}
+}
+
+@media (max-width:560px){
+  .brand .name{font-size:18px}
+  .hero-left .lead{font-size:15px}
+  .logo{width:48px;height:48px}
+}
